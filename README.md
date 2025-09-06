@@ -1,12 +1,93 @@
-# React + Vite
+#  Інтеграція Redux у існуючий React проект(#Home-work-45)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Цей проект демонструє використання **Redux Toolkit** для керування глобальним станом у React додатку.  
 
-Currently, two official plugins are available:
+Стан, який раніше передавався через контекст, перенесено до Redux: список користувачів та тема додатку.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## Структура проекту
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Home-work-45/
+├── src/
+│ ├── redux/
+│ │ ├── store.js        # Конфігурація Redux store
+│ │ └── slices/
+│ │ ├── usersSlice.js   # Слайс для користувачів
+│ │ └── themeSlice.js   # Слайс для теми
+│ ├── components/
+│ │ ├── UserList.jsx
+│ │ ├── UserProfile.jsx
+│ │ └── ThemeSwitcher.jsx
+│ ├── App.jsx
+│ ├── main.jsx
+│ └── index.css
+├── package.json
+└── README.md
+
+
+---
+
+## Функціонал
+
+- **Redux store**
+  - `users` — список користувачів, можна додавати або видаляти.
+  - `theme` — поточна тема (`light` / `dark`), можна перемикати.
+
+- **Компоненти**
+  - `UserList` – відображає список користувачів.
+  - `UserProfile` – відображає окремого користувача та змінює стиль залежно від теми.
+  - `ThemeSwitcher` – кнопка для перемикання теми.
+
+- **Оптимізація**
+  - Компоненти `UserList` та `UserProfile` обгорнуті в `React.memo` для запобігання зайвим ререндерів.
+
+---
+
+## Установка та запуск
+
+- Клонувати репозиторій:
+
+     git clone <URL_репозиторію>
+
+- Встановити залежності:
+
+    npm install
+
+- Запустити локальний сервер для розробки:
+
+    npm run dev
+
+- Відкрити додаток у браузері:
+
+    http://localhost:5173
+
+-----------
+
+Використання:
+
+- Кнопка "Змінити тему" перемикає тему додатку між світлою та темною.
+- Список користувачів управляється через Redux — додавання або видалення можна реалізувати через usersSlice.
+- Стан глобально доступний через useSelector і оновлюється через dispatch.
+
+
+-----------
+
+# Демо-версія: https://home-work45.netlify.app/
+
+
+------------
+
+# Технології:
+
+- React 19
+
+- Redux Toolkit
+
+- React Redux
+
+- Vite
+
+- JavaScript (ES6+)
+
+- CSS
